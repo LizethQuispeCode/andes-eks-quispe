@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: andes-config
+  namespace: andes-prod
+data:
+  DB_HOST: db
+  DB_NAME: andes

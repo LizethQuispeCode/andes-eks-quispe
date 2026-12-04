@@ -1,0 +1,34 @@
+name: deploy-api
+on:
+  push:
+    branches: [main]
+    paths: ['apps/api/**']
+permissions:
+  id-token: write
+  contents: read
+env:
+  AWS_REGION: us-east-1
+  ECR_REPO: andes-api
+  CLUSTER: andes-eks-quispe
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+      - id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+      - name: Build y push
+        run: |
+          IMAGE=${{ steps.ecr.outputs.registry }}/${{ env.ECR_REPO }}:${{ github.sha }}
+          docker build -t $IMAGE apps/api
+          docker push $IMAGE
+          echo "IMAGE=$IMAGE" >> $GITHUB_ENV
+      - name: Deploy
+        run: |
+          aws eks update-kubeconfig --region $AWS_REGION --name $CLUSTER
+          kubectl set image deployment/api api=$IMAGE -n andes-prod
+          kubectl rollout status deployment/api -n andes-prod

@@ -4,3 +4,4 @@
 *.tfvars
 plan.out
 .env
+*.pem
