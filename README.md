@@ -24,7 +24,7 @@ Andes Market: aplicacion de 3 capas (frontend Nginx, API Node.js, PostgreSQL) en
     kind delete cluster --name andes
 
 ## Video
-(pegar aqui el enlace del video)
+https://drive.google.com/drive/folders/1BZwmJqT6Q11kbGv5KYcnDw0guFiCJark?usp=sharing
 
 ## Desplegar la app en kind (despues de crear el cluster)
     docker build -t andes-api:v1.0.0 apps/api
