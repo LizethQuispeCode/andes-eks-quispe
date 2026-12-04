@@ -1,0 +1,20 @@
+﻿<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Andes Market</title></head>
+<body>
+  <h1>Andes Market</h1>
+  <input id="n" placeholder="Producto"> <input id="p" placeholder="Precio" type="number">
+  <button onclick="add()">Agregar</button>
+  <pre id="out"></pre>
+  <script>
+    async function load() {
+      const r = await fetch('/api/products');
+      document.getElementById('out').textContent = JSON.stringify(await r.json(), null, 2);
+    }
+    async function add() {
+      await fetch('/api/products', { method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ name: n.value, price: p.value }) });
+      load();
+    }
+    load();
+  </script>
+</body></html>
