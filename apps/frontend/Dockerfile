@@ -1,4 +1,4 @@
-﻿FROM busybox AS build
+FROM busybox AS build
 COPY index.html /site/index.html
 
 FROM nginxinc/nginx-unprivileged:alpine

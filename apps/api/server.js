@@ -1,6 +1,6 @@
 const express = require('express');
 const { Pool } = require('pg');
-const VERSION = 'v1.0.0';
+const VERSION = 'v1.1.0';
 const app = express();
 app.use(express.json());
 const pool = new Pool({
